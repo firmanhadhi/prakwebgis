@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poster Mangrove - Rhizophora apiculata</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a2e1a;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .poster {
+    width: 297mm;
+    min-height: 420mm;
+    background: #f5f0e8;
+    position: relative;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  /* Background texture */
+  .poster::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(34,85,34,0.12) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 90%, rgba(34,85,34,0.10) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 50%, rgba(139,115,75,0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Decorative corner elements */
+  .corner-tl, .corner-tr, .corner-bl, .corner-br {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    z-index: 2;
+  }
+  .corner-tl { top: 12px; left: 12px; border-top: 3px solid #2d5a27; border-left: 3px solid #2d5a27; }
+  .corner-tr { top: 12px; right: 12px; border-top: 3px solid #2d5a27; border-right: 3px solid #2d5a27; }
+  .corner-bl { bottom: 12px; left: 12px; border-bottom: 3px solid #2d5a27; border-left: 3px solid #2d5a27; }
+  .corner-br { bottom: 12px; right: 12px; border-bottom: 3px solid #2d5a27; border-right: 3px solid #2d5a27; }
+
+  .outer-border {
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(45,90,39,0.3);
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* Header */
+  .header {
+    position: relative;
+    z-index: 3;
+    background: #1f4a1f;
+    padding: 18px 40px 14px;
+    text-align: center;
+  }
+
+  .header-top-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 4px;
+    color: rgba(210,230,200,0.7);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .species-name {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 42px;
+    font-weight: 900;
+    color: #d4e8c2;
+    line-height: 1;
+    letter-spacing: -1px;
+  }
+
+  .common-name {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    color: rgba(180,210,160,0.8);
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  .taxonomy-strip {
+    background: #2d6b2d;
+    padding: 7px 40px;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    position: relative;
+    z-index: 3;
+  }
+
+  .tax-item {
+    font-size: 8.5px;
+    color: rgba(200,230,185,0.85);
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .tax-item strong {
+    color: #c8e8b0;
+    font-weight: 600;
+  }
+
+  .divider-h {
+    width: 1px;
+    background: rgba(200,230,185,0.3);
+  }
+
+  /* Main content grid */
+  .main-content {
+    position: relative;
+    z-index: 3;
+    display: grid;
+    grid-template-columns: 1fr 210px;
+    gap: 0;
+    padding: 20px 30px 16px;
+  }
+
+  .left-column { padding-right: 18px; }
+
+  /* Illustration area */
+  .illustration-area {
+    position: relative;
+    background: linear-gradient(175deg, #e8f4e0 0%, #d4eac4 40%, #c5e0b4 100%);
+    border-radius: 4px;
+    border: 1px solid rgba(45,90,39,0.2);
+    overflow: hidden;
+    height: 200px;
+    margin-bottom: 16px;
+  }
+
+  .illustration-area svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .illus-caption {
+    position: absolute;
+    bottom: 8px;
+    right: 10px;
+    font-size: 7.5px;
+    font-style: italic;
+    color: rgba(45,90,39,0.6);
+    font-family: 'Libre Baskerville', serif;
+  }
+
+  /* Description general */
+  .desc-intro {
+    background: rgba(45,90,39,0.06);
+    border-left: 3px solid #2d5a27;
+    border-radius: 0 4px 4px 0;
+    padding: 10px 14px;
+    margin-bottom: 16px;
+  }
+
+  .desc-intro p {
+    font-size: 8.5px;
+    line-height: 1.75;
+    color: #2a3a25;
+    font-family: 'Libre Baskerville', serif;
+  }
+
+  /* Morphology sections */
+  .morpho-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .morpho-card {
+    background: white;
+    border: 1px solid rgba(45,90,39,0.15);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .morpho-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 10px 6px;
+    border-bottom: 1px solid rgba(45,90,39,0.1);
+  }
+
+  .morpho-icon {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #2d5a27;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .morpho-icon svg {
+    width: 13px;
+    height: 13px;
+    fill: white;
+  }
+
+  .morpho-title {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: #1f4a1f;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .morpho-body {
+    padding: 8px 10px;
+  }
+
+  .morpho-body p {
+    font-size: 8px;
+    line-height: 1.7;
+    color: #3a4a35;
+    font-family: 'Libre Baskerville', serif;
+  }
+
+  .morpho-body .highlight {
+    display: inline-block;
+    background: rgba(45,90,39,0.08);
+    border-radius: 2px;
+    padding: 1px 5px;
+    font-size: 7.5px;
+    color: #1f4a1f;
+    font-weight: 600;
+    margin-bottom: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-style: normal;
+  }
+
+  /* Full-width card for akar - because it's the key feature */
+  .morpho-card.full-width {
+    grid-column: 1 / -1;
+  }
+
+  /* Right column */
+  .right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Distribution map */
+  .info-box {
+    background: white;
+    border: 1px solid rgba(45,90,39,0.15);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .info-box-header {
+    background: #2d5a27;
+    padding: 7px 12px;
+    font-size: 8.5px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #d4e8c2;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .info-box-body {
+    padding: 10px 12px;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 4px 0;
+    border-bottom: 0.5px solid rgba(45,90,39,0.08);
+  }
+
+  .info-row:last-child { border-bottom: none; }
+
+  .info-label {
+    font-size: 7.5px;
+    font-weight: 700;
+    color: #2d5a27;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    min-width: 60px;
+    font-family: 'Montserrat', sans-serif;
+    padding-top: 1px;
+  }
+
+  .info-value {
+    font-size: 7.5px;
+    color: #3a4a35;
+    line-height: 1.6;
+    font-family: 'Libre Baskerville', serif;
+    flex: 1;
+  }
+
+  /* Propagule illustration */
+  .propagule-box {
+    background: linear-gradient(160deg, #eaf4e0 0%, #d8edcc 100%);
+    border: 1px solid rgba(45,90,39,0.15);
+    border-radius: 4px;
+    padding: 12px;
+    text-align: center;
+  }
+
+  .propagule-box svg {
+    display: block;
+    margin: 0 auto 8px;
+  }
+
+  .propagule-label {
+    font-size: 8px;
+    color: #1f4a1f;
+    font-style: italic;
+    font-family: 'Libre Baskerville', serif;
+    line-height: 1.5;
+  }
+
+  /* Ecological role */
+  .eco-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+
+  .eco-item {
+    background: #2d5a27;
+    border-radius: 4px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+
+  .eco-item-icon {
+    font-size: 16px;
+    margin-bottom: 4px;
+    display: block;
+  }
+
+  .eco-item p {
+    font-size: 7px;
+    color: #c8e8b0;
+    font-weight: 500;
+    line-height: 1.4;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  /* Dividing line section */
+  .section-divider {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 30px 10px;
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 0.5px;
+    background: rgba(45,90,39,0.25);
+  }
+
+  .section-divider-text {
+    font-size: 7.5px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(45,90,39,0.55);
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  /* Bottom strip */
+  .bottom-strip {
+    position: relative;
+    z-index: 3;
+    background: #1f4a1f;
+    padding: 10px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+  }
+
+  .student-info {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .student-name {
+    font-size: 11px;
+    font-weight: 600;
+    color: #d4e8c2;
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+
+  .student-nim {
+    font-size: 9px;
+    color: rgba(180,210,160,0.75);
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.5px;
+  }
+
+  .institution-info {
+    text-align: right;
+  }
+
+  .institution-info p {
+    font-size: 8px;
+    color: rgba(180,210,160,0.75);
+    font-family: 'Montserrat', sans-serif;
+    letter-spacing: 0.5px;
+    line-height: 1.6;
+  }
+
+  .institution-info strong {
+    color: #c8e8b0;
+    font-weight: 600;
+    font-size: 9px;
+  }
+
+  /* Decorative botanical elements */
+  .deco-leaf {
+    position: absolute;
+    z-index: 0;
+    opacity: 0.06;
+  }
+
+  @media print {
+    body { background: white; padding: 0; }
+    .poster { width: 297mm; min-height: 420mm; }
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="outer-border"></div>
+  <div class="corner-tl"></div>
+  <div class="corner-tr"></div>
+  <div class="corner-bl"></div>
+  <div class="corner-br"></div>
+
+  <!-- Decorative large leaf backgrounds -->
+  <svg class="deco-leaf" style="top:-20px;right:-30px;width:250px;height:350px;" viewBox="0 0 250 350">
+    <path d="M125 10 C200 60 230 150 200 280 C180 320 160 340 125 340 C90 340 70 320 50 280 C20 150 50 60 125 10 Z" fill="#2d5a27"/>
+    <path d="M125 30 L125 320" stroke="#1f4a1f" stroke-width="2" fill="none"/>
+    <path d="M125 80 C155 80 175 100 180 130" stroke="#1f4a1f" stroke-width="1" fill="none"/>
+    <path d="M125 130 C155 130 175 150 178 175" stroke="#1f4a1f" stroke-width="1" fill="none"/>
+    <path d="M125 80 C95 80 75 100 70 130" stroke="#1f4a1f" stroke-width="1" fill="none"/>
+    <path d="M125 130 C95 130 75 150 72 175" stroke="#1f4a1f" stroke-width="1" fill="none"/>
+  </svg>
+
+  <svg class="deco-leaf" style="bottom:30px;left:-20px;width:200px;height:280px;transform:rotate(15deg)" viewBox="0 0 200 280">
+    <path d="M100 10 C160 50 185 130 160 220 C145 255 125 270 100 270 C75 270 55 255 40 220 C15 130 40 50 100 10 Z" fill="#2d5a27"/>
+  </svg>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-top-label">Flora Mangrove Indonesia — Deskripsi Morfologi</div>
+    <div class="species-name">Rhizophora apiculata</div>
+    <div class="common-name">Bakau Minyak &nbsp;|&nbsp; Bakau Kacang &nbsp;|&nbsp; True Mangrove</div>
+  </div>
+
+  <div class="taxonomy-strip">
+    <span class="tax-item"><strong>Kingdom:</strong> Plantae</span>
+    <div class="divider-h"></div>
+    <span class="tax-item"><strong>Famili:</strong> Rhizophoraceae</span>
+    <div class="divider-h"></div>
+    <span class="tax-item"><strong>Genus:</strong> Rhizophora</span>
+    <div class="divider-h"></div>
+    <span class="tax-item"><strong>Spesies:</strong> R. apiculata Blume, 1827</span>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-content">
+    <div class="left-column">
+
+      <!-- Illustration -->
+      <div class="illustration-area">
+        <svg viewBox="0 0 540 200" xmlns="http://www.w3.org/2000/svg">
+          <!-- Sky gradient bg -->
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#b8d8e8"/>
+              <stop offset="100%" stop-color="#d4e8c2"/>
+            </linearGradient>
+            <linearGradient id="waterGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#7ab8d4"/>
+              <stop offset="100%" stop-color="#5a9cba"/>
+            </linearGradient>
+            <linearGradient id="mudGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#8b7355"/>
+              <stop offset="100%" stop-color="#6b5535"/>
+            </linearGradient>
+          </defs>
+
+          <!-- Background -->
+          <rect width="540" height="200" fill="url(#skyGrad)"/>
+          <!-- Water -->
+          <rect x="0" y="138" width="540" height="30" fill="url(#waterGrad)" opacity="0.6"/>
+          <!-- Mud/substrate -->
+          <rect x="0" y="155" width="540" height="45" fill="url(#mudGrad)"/>
+          <!-- Water ripples -->
+          <ellipse cx="120" cy="142" rx="35" ry="3" fill="none" stroke="#4a8cb0" stroke-width="0.8" opacity="0.4"/>
+          <ellipse cx="350" cy="144" rx="28" ry="2.5" fill="none" stroke="#4a8cb0" stroke-width="0.8" opacity="0.4"/>
+
+          <!-- TREE 1 - main tree, centered-left -->
+          <!-- Trunk -->
+          <rect x="198" y="45" width="12" height="115" fill="#5c3d1e" rx="2"/>
+          <!-- Prop roots left -->
+          <line x1="204" y1="75" x2="165" y2="140" stroke="#6b4a2a" stroke-width="5" stroke-linecap="round"/>
+          <line x1="204" y1="75" x2="155" y2="155" stroke="#6b4a2a" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="200" y1="85" x2="145" y2="148" stroke="#7a5535" stroke-width="4" stroke-linecap="round"/>
+          <line x1="204" y1="68" x2="170" y2="130" stroke="#6b4a2a" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Prop roots right -->
+          <line x1="204" y1="75" x2="245" y2="140" stroke="#6b4a2a" stroke-width="5" stroke-linecap="round"/>
+          <line x1="204" y1="75" x2="255" y2="155" stroke="#6b4a2a" stroke-width="4.5" stroke-linecap="round"/>
+          <line x1="208" y1="85" x2="260" y2="148" stroke="#7a5535" stroke-width="4" stroke-linecap="round"/>
+          <line x1="204" y1="68" x2="238" y2="130" stroke="#6b4a2a" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Secondary prop roots from lower -->
+          <line x1="165" y1="115" x2="148" y2="155" stroke="#7a5535" stroke-width="3" stroke-linecap="round"/>
+          <line x1="245" y1="115" x2="262" y2="155" stroke="#7a5535" stroke-width="3" stroke-linecap="round"/>
+
+          <!-- Branches and foliage T1 -->
+          <line x1="204" y1="45" x2="185" y2="28" stroke="#4a2e10" stroke-width="7" stroke-linecap="round"/>
+          <line x1="204" y1="45" x2="225" y2="25" stroke="#4a2e10" stroke-width="7" stroke-linecap="round"/>
+          <line x1="185" y1="28" x2="168" y2="12" stroke="#4a2e10" stroke-width="5" stroke-linecap="round"/>
+          <line x1="225" y1="25" x2="242" y2="10" stroke="#4a2e10" stroke-width="5" stroke-linecap="round"/>
+          <line x1="204" y1="45" x2="204" y2="22" stroke="#4a2e10" stroke-width="6" stroke-linecap="round"/>
+
+          <!-- Canopy T1 -->
+          <ellipse cx="185" cy="14" rx="28" ry="18" fill="#2d6b2d" opacity="0.9"/>
+          <ellipse cx="225" cy="12" rx="28" ry="19" fill="#326e32" opacity="0.9"/>
+          <ellipse cx="204" cy="8" rx="24" ry="16" fill="#38783a" opacity="0.95"/>
+          <ellipse cx="168" cy="8" rx="20" ry="14" fill="#2d6b2d" opacity="0.85"/>
+          <ellipse cx="244" cy="6" rx="20" ry="14" fill="#326e32" opacity="0.85"/>
+          <!-- Leaf detail highlights -->
+          <ellipse cx="188" cy="10" rx="10" ry="7" fill="#4a9a4a" opacity="0.3"/>
+          <ellipse cx="220" cy="8" rx="9" ry="6" fill="#4a9a4a" opacity="0.3"/>
+
+          <!-- TREE 2 - background right -->
+          <rect x="348" y="68" width="9" height="90" fill="#5c3d1e" rx="1.5"/>
+          <line x1="352" y1="92" x2="322" y2="155" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/>
+          <line x1="352" y1="92" x2="382" y2="155" stroke="#6b4a2a" stroke-width="4" stroke-linecap="round"/>
+          <line x1="352" y1="100" x2="310" y2="155" stroke="#7a5535" stroke-width="3" stroke-linecap="round"/>
+          <line x1="352" y1="100" x2="394" y2="155" stroke="#7a5535" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="348" cy="38" rx="32" ry="20" fill="#256325" opacity="0.8"/>
+          <ellipse cx="360" cy="34" rx="28" ry="18" fill="#2a6e2a" opacity="0.85"/>
+          <ellipse cx="334" cy="40" rx="22" ry="14" fill="#225a22" opacity="0.75"/>
+
+          <!-- TREE 3 - far left smaller -->
+          <rect x="78" y="80" width="7" height="78" fill="#5c3d1e" rx="1.5"/>
+          <line x1="81" y1="100" x2="58" y2="155" stroke="#6b4a2a" stroke-width="3.5" stroke-linecap="round"/>
+          <line x1="81" y1="100" x2="104" y2="155" stroke="#6b4a2a" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="78" cy="52" rx="26" ry="17" fill="#1e5a1e" opacity="0.8"/>
+          <ellipse cx="88" cy="48" rx="22" ry="15" fill="#245424" opacity="0.82"/>
+
+          <!-- TREE 4 - far right -->
+          <rect x="452" y="85" width="7" height="73" fill="#5c3d1e" rx="1.5"/>
+          <line x1="455" y1="105" x2="432" y2="155" stroke="#6b4a2a" stroke-width="3" stroke-linecap="round"/>
+          <line x1="455" y1="105" x2="478" y2="155" stroke="#6b4a2a" stroke-width="3" stroke-linecap="round"/>
+          <ellipse cx="452" cy="60" rx="24" ry="16" fill="#205220" opacity="0.75"/>
+          <ellipse cx="462" cy="56" rx="20" ry="14" fill="#245c24" opacity="0.8"/>
+
+          <!-- Propagule hanging from main tree -->
+          <line x1="188" y1="20" x2="188" y2="38" stroke="#4a9a4a" stroke-width="1.5"/>
+          <ellipse cx="188" cy="42" rx="2.5" ry="5" fill="#6ab04c"/>
+          <line x1="216" y1="18" x2="216" y2="34" stroke="#4a9a4a" stroke-width="1.5"/>
+          <ellipse cx="216" cy="38" rx="2.5" ry="5" fill="#6ab04c"/>
+
+          <!-- Label arrows -->
+          <line x1="270" y1="30" x2="215" y2="10" stroke="#1f4a1f" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+          <text x="274" y="28" font-size="8" fill="#1f4a1f" font-family="serif" font-style="italic" font-weight="500">Kanopi rapat</text>
+
+          <line x1="282" y1="80" x2="230" y2="88" stroke="#1f4a1f" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+          <text x="285" y="78" font-size="8" fill="#1f4a1f" font-family="serif" font-style="italic">Akar tunjang</text>
+
+          <line x1="282" y1="128" x2="242" y2="135" stroke="#1f4a1f" stroke-width="1" stroke-dasharray="3,2" opacity="0.7"/>
+          <text x="285" y="126" font-size="8" fill="#1f4a1f" font-family="serif" font-style="italic">Substrat berlumpur</text>
+        </svg>
+        <span class="illus-caption">Ilustrasi: Rhizophora apiculata di habitat alaminya</span>
+      </div>
+
+      <!-- Intro description -->
+      <div class="desc-intro">
+        <p><em>Rhizophora apiculata</em> Blume (1827) adalah salah satu spesies mangrove dominan dan paling penting secara ekologis di kawasan Indo-Pasifik. Tumbuhan ini termasuk dalam familia Rhizophoraceae dan dikenal sebagai komponen utama hutan mangrove sejati (<em>true mangrove</em>). Spesies ini dapat tumbuh mencapai ketinggian 30 meter dengan diameter batang hingga 50 cm, mendominasi zona pasang surut di sepanjang pesisir berlumpur dengan salinitas moderat hingga tinggi. Di Indonesia, spesies ini dikenal dengan nama lokal <strong>Bakau Minyak</strong> atau <strong>Bakau Kacang</strong>.</p>
+      </div>
+
+      <!-- Morphology cards -->
+      <div class="morpho-grid">
+
+        <!-- Akar - full width -->
+        <div class="morpho-card full-width">
+          <div class="morpho-header">
+            <div class="morpho-icon">
+              <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 2 C8 2 6 5 4 8 C2 11 2 14 2 14 M8 2 C8 2 10 5 12 8 C14 11 14 14 14 14 M8 2 L8 14 M5 10 C5 10 3 11 2 13 M11 10 C11 10 13 11 14 13"/>
+              </svg>
+            </div>
+            <span class="morpho-title">Akar (Radix)</span>
+          </div>
+          <div class="morpho-body">
+            <p><span class="highlight">Akar Tunjang (Prop Roots / Stilt Roots)</span><br>
+            Ciri khas utama <em>R. apiculata</em> adalah sistem akar tunjang yang sangat berkembang dan mencolok. Akar ini muncul dari batang dan cabang bagian bawah, melengkung ke luar membentuk struktur kisi-kisi yang kokoh sebelum menancap ke dalam substrat berlumpur. Panjang akar tunjang dapat mencapai <strong>2–4 meter</strong> dari batang. Permukaan akar tunjang dipenuhi dengan <em>lentisel</em> (pori-pori aerasi) yang berfungsi sebagai organ pernapasan (pneumatofora) untuk menyerap oksigen dari udara saat tidak terendam air. Sistem ini memberikan stabilitas mekanik pada pohon di substrat yang tidak stabil dan labil.</p>
+          </div>
+        </div>
+
+        <!-- Batang -->
+        <div class="morpho-card">
+          <div class="morpho-header">
+            <div class="morpho-icon">
+              <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <rect x="6" y="1" width="4" height="14" rx="2"/>
+              </svg>
+            </div>
+            <span class="morpho-title">Batang (Caulis)</span>
+          </div>
+          <div class="morpho-body">
+            <p><span class="highlight">Tegak, silindris, kasar</span><br>
+            Batang tegak berwarna <strong>coklat keabu-abuan</strong> hingga abu-abu gelap dengan permukaan kulit kayu kasar, beralur-alur longitudinal, dan mengelupas. Tinggi pohon dewasa dapat mencapai <strong>20–30 m</strong> dengan diameter batang (DBH) 20–50 cm. Kayu berwarna merah-coklat, sangat keras, padat (BJ ≈ 0.9), tahan terhadap serangan rayap dan air laut, serta bernilai ekonomi tinggi sebagai bahan bakar (arang) dan bahan bangunan tradisional pesisir.</p>
+          </div>
+        </div>
+
+        <!-- Daun -->
+        <div class="morpho-card">
+          <div class="morpho-header">
+            <div class="morpho-icon">
+              <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 14 C8 14 2 10 2 5 C2 2 5 1 8 1 C11 1 14 2 14 5 C14 10 8 14 8 14 Z"/>
+                <line x1="8" y1="14" x2="8" y2="3" stroke="white" stroke-width="1"/>
+              </svg>
+            </div>
+            <span class="morpho-title">Daun (Folium)</span>
+          </div>
+          <div class="morpho-body">
+            <p><span class="highlight">Tunggal, berhadapan, eliptis</span><br>
+            Daun bertipe tunggal, tersusun berhadapan (<em>opposite</em>), berbentuk <strong>eliptis-jorong</strong> dengan ujung meruncing (<em>acuminate</em> hingga <em>apiculate</em>). Ukuran panjang 7–19 cm, lebar 3–8 cm. Permukaan atas mengkilap berwarna hijau tua; permukaan bawah lebih pucat dengan bintik-bintik kelenjar. Tangkai daun sepanjang 1,5–2,5 cm berwarna merah kekuningan. Stipula berukuran 4–7 cm melindungi tunas apikal (ciri diagnostik penting genus <em>Rhizophora</em>).</p>
+          </div>
+        </div>
+
+        <!-- Bunga -->
+        <div class="morpho-card">
+          <div class="morpho-header">
+            <div class="morpho-icon">
+              <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="8" cy="8" r="3" fill="white"/>
+                <ellipse cx="8" cy="3" rx="2.5" ry="3"/>
+                <ellipse cx="8" cy="13" rx="2.5" ry="3"/>
+                <ellipse cx="3" cy="8" rx="3" ry="2.5"/>
+                <ellipse cx="13" cy="8" rx="3" ry="2.5"/>
+              </svg>
+            </div>
+            <span class="morpho-title">Bunga (Flos)</span>
+          </div>
+          <div class="morpho-body">
+            <p><span class="highlight">Sempurna, aktinomorf</span><br>
+            Bunga muncul pada <em>pedunkel</em> pendek di ketiak daun, biasanya <strong>2 bunga</strong> per pedunkel (bifurkat). Kelopak (<em>sepal</em>) 4, tebal, berwarna <strong>kuning kehijauan</strong>, persistent hingga buah masak. Mahkota (<em>petal</em>) 4, berwarna putih krem, berukuran kecil, mudah gugur. Benang sari 8–12 buah, kepala sari besar. Bunga bersifat <em>protandrous</em> (serbuk sari masak sebelum putik reseptif). Penyerbukan utama oleh serangga dan angin.</p>
+          </div>
+        </div>
+
+        <!-- Buah -->
+        <div class="morpho-card">
+          <div class="morpho-header">
+            <div class="morpho-icon">
+              <svg viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="8" cy="9" rx="5" ry="6"/>
+                <path d="M8 3 C8 3 6 1 5 1" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+                <path d="M8 3 C8 3 10 1 11 1" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="morpho-title">Buah & Propagul</span>
+          </div>
+          <div class="morpho-body">
+            <p><span class="highlight">Vivipar, propagul silindris</span><br>
+            Buah berbentuk <strong>buah buni semu</strong> (<em>pyriform/pear-shaped</em>), panjang 2–3 cm, berwarna coklat kehijauan. Biji berkecambah di dalam buah saat masih menempel di pohon (<em>vivipary</em>). Propagul (hipokotil termodifikasi) tumbuh memanjang <strong>20–40 cm</strong> berwarna hijau-merah, bergantung dari cabang. Setelah jatuh, propagul menancap langsung ke substrat lumpur. Ini merupakan adaptasi reproduktif unik untuk lingkungan pasang surut yang tidak stabil.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </div><!-- end left-column -->
+
+    <!-- RIGHT COLUMN -->
+    <div class="right-column">
+
+      <!-- Propagule detailed illustration -->
+      <div class="propagule-box">
+        <svg width="120" height="140" viewBox="0 0 120 140" xmlns="http://www.w3.org/2000/svg">
+          <!-- Branch -->
+          <line x1="30" y1="10" x2="90" y2="10" stroke="#5c3d1e" stroke-width="5" stroke-linecap="round"/>
+          <!-- Leaves -->
+          <ellipse cx="45" cy="10" rx="12" ry="7" fill="#2d6b2d" transform="rotate(-20,45,10)"/>
+          <ellipse cx="75" cy="10" rx="12" ry="7" fill="#326e32" transform="rotate(15,75,10)"/>
+          <!-- Fruit base -->
+          <ellipse cx="60" cy="25" rx="9" ry="11" fill="#8b7a3a"/>
+          <!-- Hypocotyl/propagule -->
+          <rect x="56" y="30" width="8" height="85" rx="4" fill="#4a8c3a"/>
+          <ellipse cx="60" cy="30" rx="7" ry="5" fill="#5a9c44"/>
+          <!-- Propagule tip -->
+          <ellipse cx="60" cy="118" rx="5" ry="6" fill="#2d6b2d"/>
+          <ellipse cx="60" cy="122" rx="3" ry="4" fill="#1f4a1f"/>
+          <!-- Lenticels -->
+          <ellipse cx="60" cy="55" rx="2" ry="1" fill="#3a7c2a" opacity="0.5"/>
+          <ellipse cx="63" cy="70" rx="2" ry="1" fill="#3a7c2a" opacity="0.5"/>
+          <ellipse cx="57" cy="85" rx="2" ry="1" fill="#3a7c2a" opacity="0.5"/>
+          <!-- Label -->
+          <text x="75" y="80" font-size="7" fill="#1f4a1f" font-family="serif" font-style="italic">propagul</text>
+          <line x1="73" y1="78" x2="68" y2="75" stroke="#1f4a1f" stroke-width="0.7"/>
+          <text x="72" y="27" font-size="7" fill="#1f4a1f" font-family="serif" font-style="italic">buah</text>
+          <line x1="70" y1="25" x2="67" y2="25" stroke="#1f4a1f" stroke-width="0.7"/>
+        </svg>
+        <div class="propagule-label">Propagul (hipokotil)<br><em>vivipar</em> — berkecambah di pohon<br>Panjang: 20–40 cm</div>
+      </div>
+
+      <!-- Klasifikasi & Info -->
+      <div class="info-box">
+        <div class="info-box-header">Informasi Ekologi</div>
+        <div class="info-box-body">
+          <div class="info-row">
+            <span class="info-label">Habitat</span>
+            <span class="info-value">Zona pasang surut, substrat berlumpur, estuari, laguna terlindung</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Salinitas</span>
+            <span class="info-value">10–30 ppt (optimum); toleran 0–50 ppt</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Distribusi</span>
+            <span class="info-value">Indo-Pasifik: India, Sri Lanka, Asia Tenggara, Papua Nugini, Australia Utara</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Zonasi</span>
+            <span class="info-value">Zona tengah–seaward, dominan di pantai terbuka berlumpur</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Status</span>
+            <span class="info-value">IUCN: Least Concern (LC); dilindungi UU No.5/1990</span>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Asosiasi</span>
+            <span class="info-value"><em>R. mucronata, Bruguiera gymnorrhiza, Avicennia marina</em></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manfaat & Peran Ekologi -->
+      <div class="info-box">
+        <div class="info-box-header">Peran & Manfaat</div>
+        <div class="info-box-body" style="padding:8px;">
+          <div class="eco-grid">
+            <div class="eco-item">
+              <span class="eco-item-icon">🌊</span>
+              <p>Penahan erosi & abrasi pantai</p>
+            </div>
+            <div class="eco-item">
+              <span class="eco-item-icon">🐟</span>
+              <p>Nursery ground ikan & udang</p>
+            </div>
+            <div class="eco-item">
+              <span class="eco-item-icon">🌿</span>
+              <p>Penyimpan karbon (blue carbon)</p>
+            </div>
+            <div class="eco-item">
+              <span class="eco-item-icon">🪵</span>
+              <p>Kayu bakar & bahan arang berkualitas</p>
+            </div>
+            <div class="eco-item">
+              <span class="eco-item-icon">🌪</span>
+              <p>Buffer gelombang badai & tsunami</p>
+            </div>
+            <div class="eco-item">
+              <span class="eco-item-icon">🦐</span>
+              <p>Sumber pakan dan habitat biota</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Referensi -->
+      <div class="info-box">
+        <div class="info-box-header">Referensi</div>
+        <div class="info-box-body">
+          <p style="font-size:7px; color:#3a4a35; line-height:1.7; font-family:'Libre Baskerville',serif;">
+            Blume, C.L. (1827). <em>Bijdragen flora Nederlandsch Indie</em>. Batavia.<br>
+            Tomlinson, P.B. (2016). <em>The Botany of Mangroves</em>. 2nd Ed. Cambridge Univ. Press.<br>
+            Spalding, M. et al. (2010). <em>World Atlas of Mangroves</em>. Earthscan, London.<br>
+            Noor, Y.R. et al. (2006). <em>Panduan Pengenalan Mangrove di Indonesia</em>. PHKA/WI-IP.
+          </p>
+        </div>
+      </div>
+
+    </div><!-- end right-column -->
+  </div><!-- end main-content -->
+
+  <div class="section-divider">
+    <span class="section-divider-text">Identitas Mahasiswa</span>
+  </div>
+
+  <!-- BOTTOM STRIP -->
+  <div class="bottom-strip">
+    <div class="student-info">
+      <span class="student-name">Firman Hadhi Pratama</span>
+      <span class="student-nim">NIM: 08051182328003</span>
+    </div>
+    <div style="text-align:center; color:rgba(180,210,160,0.6); font-size:9px; font-family:'Montserrat',sans-serif; letter-spacing:1px;">
+      POSTER MORFOLOGI MANGROVE
+    </div>
+    <div class="institution-info">
+      <p><strong>Program Studi Ilmu Kelautan</strong></p>
+      <p>Fakultas MIPA — Universitas Sriwijaya</p>
+      <p>Indralaya, Sumatera Selatan · 2024</p>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
